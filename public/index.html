@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="WipeChat — Ephemeral, zero-account room-based chat. Join a shared room using any IP address. No sign-up, no data retention." />
+  <link rel="canonical" href="https://wipechat.com/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:title" content="WipeChat — Ephemeral Room-Based Chat" />
+  <meta property="og:description"
+    content="Join a temporary chat room with zero accounts, zero databases, and zero traces. When you leave, it's gone." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wipechat.com/" />
+  <meta property="og:image" content="https://wipechat.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>WipeChat — Enter the Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="login-body">
+
+  <!-- Aurora backdrop blobs -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+  </div>
+
+  <!-- Animated particle canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Mouse spotlight -->
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+  <main class="login-container" role="main">
+    <div class="login-card" aria-labelledby="app-title">
+
+      <!-- Logo -->
+      <div class="logo-block">
+        <div class="logo-icon" aria-hidden="true">
+          <span class="logo-bracket">[</span>
+          <span class="logo-wave">~</span>
+          <span class="logo-bracket">]</span>
+        </div>
+        <h1 id="app-title" class="app-name">WIPE<span class="accent" style="-webkit-text-fill-color:unset">CHAT</span>
+        </h1>
+        <p class="app-tagline">ephemeral · no accounts · no traces</p>
+      </div>
+
+      <!-- Form -->
+      <form id="login-form" novalidate aria-label="Join a chat room">
+        <div class="field-group">
+          <label for="username" class="field-label">
+            <span style="color:var(--accent)">▸</span> USERNAME
+          </label>
+          <div class="input-wrapper">
+            <input id="username" type="text" class="field-input" placeholder="e.g. GHOST" maxlength="20"
+              autocomplete="off" autocapitalize="characters" spellcheck="false" aria-required="true"
+              aria-describedby="username-hint username-error" />
+          </div>
+          <span id="username-hint" class="field-hint">Alphanumeric, 1–20 characters</span>
+          <span id="username-error" class="field-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="ip-address" class="field-label">
+            <span style="color:var(--accent-cyan)">◈</span> IP ADDRESS <span class="label-sub">/ ROOM CODE</span>
+          </label>
+          <div class="input-wrapper">
+            <input id="ip-address" type="text" class="field-input" placeholder="e.g. 192.168.1.1" maxlength="45"
+              autocomplete="off" spellcheck="false" aria-required="true" aria-describedby="ip-hint ip-error" />
+          </div>
+          <span id="ip-hint" class="field-hint">Anyone who enters the same IP will share this room</span>
+          <span id="ip-error" class="field-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <button id="connect-btn" type="submit" class="connect-btn" aria-label="Connect to chat room">
+          <span class="btn-text">CONNECT</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+          <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="login-footer">
+        <span class="footer-tag">v1.1</span>
+        <a href="privacy.html" class="footer-link">Privacy Policy</a> ·
+        <a href="terms.html" class="footer-link">Terms of Service</a>
+      </p>
+    </div>
+
+    <!-- SEO Content Section (Below the fold) -->
+    <section class="seo-content" aria-labelledby="about-heading">
+      <h2 id="about-heading">What is WipeChat?</h2>
+      <p>
+        WipeChat is a lightning-fast, <strong>ephemeral chat application</strong> designed for temporary, high-privacy
+        conversations.
+        Unlike traditional messaging apps, WipeChat uses no databases and requires no user accounts.
+        It is the perfect solution for teams, friends, or anonymous groups who need to share text, images, or files
+        temporarily without leaving a permanent digital footprint.
+      </p>
+
+      <h3>How the Ephemeral Chat Works</h3>
+      <p>
+        To join, simply choose a temporary username and enter a <strong>Room Code</strong> (often an IP address or a
+        shared secret word).
+        Anyone who enters the exact same Room Code connects to the same secure websocket.
+        Messages and files are broadcasted instantly to all active participants in the room.
+      </p>
+      <p>
+        <strong>Zero Data Retention:</strong> When a message is sent, it exists only in the volatile memory of the
+        clients currently connected.
+        The server does not save chat history. Once the last person leaves the room, the room itself is destroyed.
+      </p>
+
+      <h3>Core Features</h3>
+      <ul class="seo-features">
+        <li><strong>No Registration Required:</strong> Start chatting in seconds without handing over an email or phone
+          number.</li>
+        <li><strong>Instant File Sharing:</strong> Upload images, documents, and archives up to 50MB directly into the
+          chat stream.</li>
+        <li><strong>Real-Time Typing Indicators:</strong> See exactly when others are typing for a fluid, dynamic
+          conversation flow.</li>
+        <li><strong>Mobile-Optimized Design:</strong> A beautiful, glassmorphic UI that works perfectly on desktop and
+          smartphone browsers.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+
+</html>

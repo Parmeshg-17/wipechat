@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /chat.html
+Disallow: /uploads/
+
+Sitemap: https://wipechat.com/sitemap.xml
